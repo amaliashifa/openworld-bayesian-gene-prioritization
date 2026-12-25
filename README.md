@@ -1,7 +1,10 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25599814.svg)](https://doi.org/10.5281/zenodo.25599814)
+
 # Reproducible code for "Open-World Bayesian Likelihood-Ratio Integration for Rare-Disease Gene Prioritization: A Simulation Study"
 
 Author: Amalia Shifa Aldila
-Submitted to *Jurnal Statistika dan Aplikasinya*
+
+Accepted for publication in *Jurnal Statistika dan Aplikasinya*
 
 This package reproduces every number, table and figure in the manuscript.
 No real patient data are involved: all data are synthetic and are generated
