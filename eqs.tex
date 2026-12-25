@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage[active,tightpage,displaymath]{preview}
+\setlength\PreviewBorder{1pt}
+\begin{document}
+
+% 1 information content
+\begin{displaymath}
+\mathrm{IC}(t)=-\ln p(t),\qquad p(t)=\frac{n_t+1}{N_D+1}
+\end{displaymath}
+
+% 2 Resnik similarity
+\begin{displaymath}
+\mathrm{sim}_R(t_1,t_2)=\max_{a\in A(t_1)\cap A(t_2)}\mathrm{IC}(a)
+\end{displaymath}
+
+% 3 best-match average
+\begin{displaymath}
+S(Q,D)=\frac{1}{|Q|}\sum_{q\in Q}\;\max_{t\in D}\;\mathrm{sim}_R(q,t)
+\end{displaymath}
+
+% 4 probability of a term given a disease
+\begin{displaymath}
+P(q\mid D)=1-\prod_{a\in D:\;q\in A(a)}\bigl(1-f_a\bigr)
+\end{displaymath}
+
+% 5 phenotype likelihood ratio with noise mixture
+\begin{displaymath}
+\mathrm{LR}(q\mid D)=(1-\eta)\,\frac{P(q\mid D)}{p(q)}+\eta
+\end{displaymath}
+
+% 6 tempered log phenotype LR
+\begin{displaymath}
+\ln \mathrm{LR}_{ph}(Q\mid D)=\tau\sum_{q\in Q}\ln \mathrm{LR}(q\mid D),\qquad 0<\tau\le 1
+\end{displaymath}
+
+% 7 logistic calibration
+\begin{displaymath}
+\widehat{P}(\mathrm{path}\mid s)=\sigma\!\left(\beta_0+\beta_1\ln\frac{s}{1-s}\right),\qquad
+\sigma(z)=\frac{1}{1+e^{-z}}
+\end{displaymath}
+
+% 8 variant likelihood ratio
+\begin{displaymath}
+\mathrm{LR}_{var}(s)=\frac{\widehat{P}(\mathrm{path}\mid s)\big/\bigl[1-\widehat{P}(\mathrm{path}\mid s)\bigr]}{\pi_c\big/(1-\pi_c)}
+\end{displaymath}
+
+% 9 posterior over candidate genes
+\begin{displaymath}
+P(g\mid Q,V)=\frac{\pi_g\,\mathrm{LR}_{ph}(g)\,\mathrm{LR}_{gen}(g)}{\sum_{h\in C}\pi_h\,\mathrm{LR}_{ph}(h)\,\mathrm{LR}_{gen}(h)}
+\end{displaymath}
+
+% 10 open-world prior
+\begin{displaymath}
+\pi_g=
+\begin{cases}
+(1-\pi_n)/N_a, & g\ \text{annotated},\\[2pt]
+\pi_n/N_u, & g\ \text{unannotated}.
+\end{cases}
+\end{displaymath}
+
+% 11 Monte Carlo likelihood of an undescribed disease
+\begin{displaymath}
+\mathrm{LR}_{ph}^{\,\mathrm{new}}(Q)=\frac{1}{M}\sum_{m=1}^{M}\mathrm{LR}_{ph}(Q\mid D_m),
+\qquad D_m\stackrel{iid}{\sim}\mathrm{Unif}(\mathcal{D})
+\end{displaymath}
+
+% 12 top-k and MRR
+\begin{displaymath}
+\mathrm{Top}\text{-}k=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\{r_i\le k\},
+\qquad
+\mathrm{MRR}=\frac{1}{N}\sum_{i=1}^{N}\frac{1}{r_i}
+\end{displaymath}
+
+% 13 ECE
+\begin{displaymath}
+\mathrm{ECE}_B=\sum_{b=1}^{B}\frac{n_b}{N}\bigl|\mathrm{acc}_b-\mathrm{conf}_b\bigr|
+\end{displaymath}
+
+% 14 Brier score
+\begin{displaymath}
+\mathrm{BS}=\frac{1}{N}\sum_{i=1}^{N}\bigl(\hat p_i-y_i\bigr)^2
+\end{displaymath}
+
+% 15 calibration intercept and slope
+\begin{displaymath}
+\mathrm{logit}\,\Pr(y_i=1)=\alpha+\gamma\,\mathrm{logit}\,\hat p_i
+\end{displaymath}
+
+% 16 exact McNemar
+\begin{displaymath}
+p=\min\!\left(1,\;2\sum_{i=0}^{\min(b,c)}\binom{b+c}{i}2^{-(b+c)}\right)
+\end{displaymath}
+
+% 17 Holm adjustment
+\begin{displaymath}
+\tilde p_{(i)}=\max_{j\le i}\;\min\bigl\{1,\;(m-j+1)\,p_{(j)}\bigr\}
+\end{displaymath}
+
+\end{document}
